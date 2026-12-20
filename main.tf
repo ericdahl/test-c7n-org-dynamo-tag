@@ -3,30 +3,30 @@ provider "aws" {
 }
 
 resource "aws_dynamodb_table" "default" {
-  name = "c7n-test"
+  name     = "c7n-test"
   hash_key = "id"
 
-  read_capacity = 1
+  read_capacity  = 1
   write_capacity = 1
 
-  "attribute" {
+  attribute {
     name = "id"
     type = "S"
   }
 
-  tags {
+  tags = {
     Name = "c7n-test"
   }
 }
 
 resource "aws_dynamodb_table" "without_name" {
-  name = "c7n-test-without-name"
+  name     = "c7n-test-without-name"
   hash_key = "id"
 
-  read_capacity = 1
+  read_capacity  = 1
   write_capacity = 1
 
-  "attribute" {
+  attribute {
     name = "id"
     type = "S"
   }
